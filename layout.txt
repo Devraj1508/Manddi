@@ -1,0 +1,105 @@
+
+Dukaan360/
+│
+├── frontend/
+│   ├── public/
+│   │   ├── models/
+│   │   │   └── products/
+│   │   └── images/
+│   ││
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   └── icons/
+│   │   │
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   ├── navbar/
+│   │   │   ├── product/
+│   │   │   ├── shop/
+│   │   │   └── ui/
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Home.jsx
+│   │   │   ├── Products.jsx
+│   │   │   ├── ProductDetails.jsx
+│   │   │   ├── Shops.jsx
+│   │   │   ├── Cart.jsx
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   │
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   ├── cart/
+│   │   │   ├── products/
+│   │   │   ├── shops/
+│   │   │   └── orders/
+│   │   │
+│   │   ├── three/
+│   │   │   ├── ProductViewer.jsx
+│   │   │   ├── ModelLoader.jsx
+│   │   │   └── ViewerControls.jsx
+│   │   │
+│   │   ├── layouts/
+│   │   │   ├── MainLayout.jsx
+│   │   │   └── DashboardLayout.jsx
+│   │   │
+│   │   ├── routes/
+│   │   │   └── AppRoutes.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   └── authService.js
+│   │   │
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js
+│   │   │
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   ├── Shop.js
+│   │   │   ├── Product.js
+│   │   │   └── Order.js
+│   │   │
+│   │   ├── controllers/
+│   │   │   ├── authController.js
+│   │   │   ├── productController.js
+│   │   │   ├── shopController.js
+│   │   │   └── orderController.js
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── productRoutes.js
+│   │   │   ├── shopRoutes.js
+│   │   │   └── orderRoutes.js
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── authMiddleware.js
+│   │   │   ├── errorMiddleware.js
+│   │   │   └── uploadMiddleware.js
+│   │   │
+│   │   ├── services/
+│   │   │   ├── cloudinaryService.js
+│   │   │   └── productService.js
+│   │   │
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── server.js
+│   │
+│   ├── .env
+│   ├── .gitignore
+│   └── package.json
+│
+├── README.md
+└── .gitignore
