@@ -4,6 +4,7 @@ const products = [
     id: 1,
     name: "Wireless Headphones",
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+    model3D: "/models/headphones.glb",
     offers: [
       {
         id: 1,
@@ -31,6 +32,7 @@ const products = [
     id: 2,
     name: "Running Shoes",
     image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    model3D: "/models/red-sneaker.glb",
     offers: [
       {
         id: 1,
@@ -58,6 +60,7 @@ const products = [
     id: 3,
     name: "Smart Watch",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+    model3D: "/models/wristwatch.glb",
     offers: [
       {
         id: 1,

@@ -1,0 +1,186 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.shop-profile {
+  width: 100%;
+  min-width: 0;
+  padding: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.shop-profile-heading {
+  margin-bottom: 25px;
+}
+
+.shop-profile-heading h1 {
+  color: #172033;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.shop-profile-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.shop-profile form {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.shop-profile form h2 {
+  font-size: 19px;
+  margin: 20px 0;
+  color: #172033;
+}
+
+.shop-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.shop-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.shop-form-group label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+}
+
+.shop-form-group input,
+.shop-form-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+}
+
+.shop-form-group input:focus,
+.shop-form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.shop-form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+  max-width: 100%;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.shop-save-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.shop-save-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .shop-profile {
+    padding: 20px;
+  }
+
+  .shop-profile form {
+    padding: 25px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .shop-profile {
+    padding: 10px;
+  }
+
+  .shop-profile-heading {
+    margin-bottom: 18px;
+  }
+
+  .shop-profile-heading h1 {
+    font-size: 23px;
+  }
+
+  .shop-profile-heading p {
+    font-size: 13px;
+  }
+
+  .shop-profile form {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .shop-profile form h2 {
+    font-size: 17px;
+    margin: 16px 0;
+  }
+
+  .shop-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .shop-form-group input,
+  .shop-form-group textarea {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .shop-save-btn {
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 20px;
+  }
+}
+
+/* Very small mobile */
+
+@media (max-width: 360px) {
+  .shop-profile {
+    padding: 6px;
+  }
+
+  .shop-profile form {
+    padding: 12px;
+  }
+
+  .shop-profile-heading h1 {
+    font-size: 21px;
+  }
+}

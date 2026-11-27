@@ -29,6 +29,13 @@ function ProductCard({ product }) {
         </p>
 
         <button
+        className="compare-btn"
+        onClick={() => navigate(`/products/${product.id}`)}
+        >
+       View Details
+       </button>
+
+        <button
           className="compare-btn"
           onClick={() => setShowPrices(!showPrices)}
         >
