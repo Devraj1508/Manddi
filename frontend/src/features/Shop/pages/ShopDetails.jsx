@@ -1,32 +1,9 @@
 
 import { useParams, Link } from "react-router-dom";
+import shops from "../Data/ShopData";
 
 function ShopDetails() {
   const { id } = useParams();
-
-  const shops = [
-    {
-      id: 1,
-      name: "Raj Electronics",
-      shopNumber: "G-12",
-      market: "Sadar Bazaar",
-      category: "Electronics",
-    },
-    {
-      id: 2,
-      name: "City Electronics",
-      shopNumber: "F-08",
-      market: "Sadar Bazaar",
-      category: "Electronics",
-    },
-    {
-      id: 3,
-      name: "Sharma Footwear",
-      shopNumber: "G-15",
-      market: "Sadar Bazaar",
-      category: "Footwear",
-    },
-  ];
 
   const shop = shops.find(
     (item) => item.id === Number(id)
@@ -44,9 +21,37 @@ function ShopDetails() {
         {shop.name}
       </h1>
 
-      <p>Shop Number: {shop.shopNumber}</p>
-      <p>Market: {shop.market}</p>
-      <p>Category: {shop.category}</p>
+      <img
+        src={shop.image}
+        alt={shop.name}
+        style={{
+          width: "300px",
+          height: "200px",
+          objectFit: "cover",
+          marginTop: "20px",
+          borderRadius: "10px",
+        }}
+      />
+
+      <div style={{ marginTop: "20px" }}>
+        <p>Shop Number: {shop.shopNumber}</p>
+        <p>Market: {shop.market}</p>
+        <p>Block: {shop.block}</p>
+        <p>Floor: {shop.floor}</p>
+        <p>Category: {shop.category}</p>
+      </div>
+
+      <Link
+        to={`/shops?shop=${encodeURIComponent(shop.name)}`}
+        style={{
+          display: "inline-block",
+          marginTop: "20px",
+          color: "blue",
+          textDecoration: "underline",
+        }}
+      >
+        View on Map
+      </Link>
     </div>
   );
 }

@@ -1,0 +1,72 @@
+Manddi/
+│
+├── frontend/
+│   └── src/
+│       ├── features/
+│       │   ├── Auth/
+│       │   ├── product/
+│       │   ├── Shop/
+│       │   └── Dashboard/
+│       └── ...
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── db.js
+│   │   │   ├── redis.js
+│   │   │   └── cloudinary.js
+│   │   │
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   │   ├── auth.controller.js
+│   │   │   │   ├── auth.service.js
+│   │   │   │   ├── auth.routes.js
+│   │   │   │   └── auth.validation.js
+│   │   │   │
+│   │   │   ├── users/
+│   │   │   │   ├── user.model.js
+│   │   │   │   ├── user.controller.js
+│   │   │   │   ├── user.service.js
+│   │   │   │   └── user.routes.js
+│   │   │   │
+│   │   │   ├── products/
+│   │   │   │   ├── product.model.js
+│   │   │   │   ├── product.controller.js
+│   │   │   │   ├── product.service.js
+│   │   │   │   └── product.routes.js
+│   │   │   │
+│   │   │   ├── shops/
+│   │   │   │   ├── shop.model.js
+│   │   │   │   ├── shop.controller.js
+│   │   │   │   ├── shop.service.js
+│   │   │   │   └── shop.routes.js
+│   │   │   │
+│   │   │   ├── categories/
+│   │   │   ├── offers/
+│   │   │   ├── orders/
+│   │   │   └── notifications/
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── auth.middleware.js
+│   │   │   ├── error.middleware.js
+│   │   │   └── upload.middleware.js
+│   │   │
+│   │   ├── services/
+│   │   │   ├── cache.service.js
+│   │   │   └── email.service.js
+│   │   │
+│   │   ├── utils/
+│   │   ├── sockets/
+│   │   ├── docs/
+│   │   ├── app.js
+│   │   └── server.js
+│   │
+│   ├── tests/
+│   ├── .env
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── Dockerfile
+│   └── package.json
+│
+├── docker-compose.yml
+└── README.md

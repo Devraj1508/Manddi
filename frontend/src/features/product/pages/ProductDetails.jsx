@@ -117,19 +117,30 @@ const filteredOffers = sortedOffers.filter((offer) => {
         </div>
 
 
-        <div className="price-filters">
-       <button onClick={() => setFilter("all")}>
-           All Shops
-       </button>
+        
+<div className="price-filters">
+  <button
+    className={filter === "all" ? "active-filter" : ""}
+    onClick={() => setFilter("all")}
+  >
+    All Shops
+  </button>
 
-       <button onClick={() => setFilter("in-stock")}>
-         In Stock
-       </button>
+  <button
+    className={filter === "in-stock" ? "active-filter" : ""}
+    onClick={() => setFilter("in-stock")}
+  >
+    In Stock
+  </button>
 
-       <button onClick={() => setFilter("out-stock")}>
-        Out of Stock
-       </button>
-       </div>
+  <button
+    className={filter === "out-stock" ? "active-filter" : ""}
+    onClick={() => setFilter("out-stock")}
+  >
+    Out of Stock
+  </button>
+</div>
+
 
         <div className="product-shop-list">
 

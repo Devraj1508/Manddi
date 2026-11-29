@@ -1,8 +1,8 @@
 
+import { Link } from "react-router-dom";
 import CategoryCard from "./CategoryCard";
 
 function CategorySection() {
-
   const categories = [
     {
       id: 1,
@@ -44,7 +44,6 @@ function CategorySection() {
 
   return (
     <section className="category-section">
-
       <div className="category-heading">
         <h2>Shop by Category</h2>
         <p>Explore products from your favourite categories</p>
@@ -52,13 +51,19 @@ function CategorySection() {
 
       <div className="category-grid">
         {categories.map((category) => (
-          <CategoryCard
+          <Link
             key={category.id}
-            category={category}
-          />
+            to={`/products?category=${encodeURIComponent(category.name)}`}
+            style={{
+              textDecoration: "none",
+              color: "inherit",
+              display: "block",
+            }}
+          >
+            <CategoryCard category={category} />
+          </Link>
         ))}
       </div>
-
     </section>
   );
 }

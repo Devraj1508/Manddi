@@ -407,3 +407,24 @@
     gap: 10px;
   }
 }
+
+
+.price-filters button {
+  padding: 10px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.price-filters button.active-filter {
+  background: #219653;
+  color: white;
+  border-color: #219653;
+}
+
+.price-filters button:hover {
+  border-color: #219653;
+}
+

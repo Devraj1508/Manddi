@@ -3,6 +3,8 @@ const products = [
   {
     id: 1,
     name: "Wireless Headphones",
+    category: "Electronics",
+    description: "Premium wireless headphones",
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
     model3D: "/models/headphones.glb",
     offers: [
@@ -31,6 +33,8 @@ const products = [
   {
     id: 2,
     name: "Running Shoes",
+    category: "Footwear",
+    description: "Comfortable running shoes",
     image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
     model3D: "/models/red-sneaker.glb",
     offers: [
@@ -59,6 +63,8 @@ const products = [
   {
     id: 3,
     name: "Smart Watch",
+    category: "Electronics",
+    description: "Advanced smart watch",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
     model3D: "/models/wristwatch.glb",
     offers: [
