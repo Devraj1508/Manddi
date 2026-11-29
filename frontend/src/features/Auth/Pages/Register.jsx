@@ -1,9 +1,11 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../style/register.css";
 
 function Register() {
+  const navigate = useNavigate();
+
   const [accountType, setAccountType] = useState("customer");
 
   const [formData, setFormData] = useState({
@@ -17,6 +19,9 @@ function Register() {
     shopNumber: ""
   });
 
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
   function handleChange(e) {
     const { name, value } = e.target;
 
@@ -26,26 +31,61 @@ function Register() {
     }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
+    setError("");
+
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
+      setError("Passwords do not match!");
       return;
     }
 
-    console.log({
-      ...formData,
-      accountType
-    });
+    setLoading(true);
 
-    alert("Registration form submitted successfully!");
+    try {
+      const response = await fetch(
+        "/api/auth/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            password: formData.password,
+            role: accountType
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Registration failed");
+      }
+
+      // Store JWT and user details
+      sessionStorage.setItem("token", result.token);
+      sessionStorage.setItem(
+        "user",
+        JSON.stringify(result.data)
+      );
+
+      // Navigate after successful registration
+      navigate("/");
+
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <div className="register-container">
 
-      {/* Left Section */}
       <div className="register-left">
         <h1>Join <span>Manddi</span></h1>
 
@@ -62,7 +102,6 @@ function Register() {
         </div>
       </div>
 
-      {/* Right Section */}
       <div className="register-right">
         <div className="register-card">
 
@@ -72,7 +111,6 @@ function Register() {
             Join Manddi and start exploring.
           </p>
 
-          {/* Account Type */}
           <div className="account-type">
             <button
               type="button"
@@ -129,7 +167,6 @@ function Register() {
               />
             </div>
 
-            {/* Shopkeeper Fields */}
             {accountType === "shopkeeper" && (
               <>
                 <div className="register-input-group">
@@ -194,8 +231,18 @@ function Register() {
               />
             </div>
 
-            <button type="submit" className="register-button">
-              Create Account
+            {error && (
+              <p style={{ color: "red" }}>
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="register-button"
+              disabled={loading}
+            >
+              {loading ? "Creating Account..." : "Create Account"}
             </button>
 
           </form>

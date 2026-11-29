@@ -1,0 +1,22 @@
+
+import express from "express";
+
+import {
+  register,
+  login
+} from "./auth.controller.js";
+
+import {
+  validateRegister,
+  validateLogin
+} from "./auth.validation.js";
+
+const router = express.Router();
+
+// Registration route
+router.post("/register", validateRegister, register);
+
+// Login route
+router.post("/login", validateLogin, login);
+
+export default router;
