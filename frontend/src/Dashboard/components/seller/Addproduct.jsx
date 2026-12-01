@@ -17,10 +17,13 @@ function AddProduct() {
   const [images, setImages] = useState([]);
   const [imagePreviews, setImagePreviews] = useState([]);
   const [model, setModel] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   // Generate image previews
   useEffect(() => {
-    const urls = images.map((image) => URL.createObjectURL(image));
+    const urls = images.map((image) =>
+      URL.createObjectURL(image)
+    );
 
     setImagePreviews(urls);
 
@@ -29,240 +32,246 @@ function AddProduct() {
     };
   }, [images]);
 
+  // Handle input changes
   function handleChange(e) {
     const { name, value } = e.target;
 
-    setProduct({
-      ...product,
+    setProduct((previous) => ({
+      ...previous,
       [name]: value
-    });
+    }));
   }
 
+  // Handle image selection
   function handleImageChange(e) {
     const selectedImages = Array.from(e.target.files);
 
-    setImages((previousImages) => [
-      ...previousImages,
-      ...selectedImages.filter(
-        (file) => file.type.startsWith("image/")
-      )
+    const validImages = selectedImages.filter((file) =>
+      file.type.startsWith("image/")
+    );
+
+    setImages((previous) => [
+      ...previous,
+      ...validImages
     ]);
 
     e.target.value = "";
   }
 
+  // Remove selected image
   function removeImage(index) {
-    setImages((previousImages) =>
-      previousImages.filter((_, i) => i !== index)
+    setImages((previous) =>
+      previous.filter((_, i) => i !== index)
     );
   }
 
-  function handleSubmit(e) {
+  // Handle 3D model selection
+  function handleModelChange(e) {
+    const selectedModel = e.target.files[0];
+
+    if (selectedModel) {
+      setModel(selectedModel);
+    }
+  }
+
+  // Submit product
+  async function handleSubmit(e) {
     e.preventDefault();
+
+    if (product.description.trim().length < 5) {
+      alert("Description must contain at least 5 characters.");
+      return;
+    }
+
+    if (!product.name.trim() || !product.category) {
+      alert("Please fill all required fields.");
+      return;
+    }
 
     const newProduct = {
       ...product,
-      id: Date.now(),
+      name: product.name.trim(),
+      description: product.description.trim(),
       price: Number(product.price),
       stock: Number(product.stock),
-      image: images.length > 0
-        ? URL.createObjectURL(images[0])
-        : "",
-      images,
-      model
+
+      // File uploads will be integrated separately
+      images: [],
+      model3D: ""
     };
 
-    addProduct(newProduct);
+    try {
+      setLoading(true);
 
-    alert("Product added successfully!");
+      await addProduct(newProduct);
 
-    setProduct({
-      name: "",
-      category: "",
-      description: "",
-      price: "",
-      stock: ""
-    });
+      alert("Product added successfully!");
 
-    setImages([]);
-    setModel(null);
+      setProduct({
+        name: "",
+        category: "",
+        description: "",
+        price: "",
+        stock: ""
+      });
 
-    e.target.reset();
+      setImages([]);
+      setModel(null);
+
+      e.target.reset();
+
+    } catch (error) {
+      alert(error.message || "Failed to add product.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <div className="add-product-page">
 
-      <div className="add-product-heading">
-        <h1>Add New Product</h1>
-        <p>List your products on Dukaan360 marketplace.</p>
+      <div className="add-product-header">
+        <h2>Add New Product</h2>
+        <p>Enter your product details below.</p>
       </div>
 
-      <form className="add-product-form" onSubmit={handleSubmit}>
-
-        <h2>Basic Information</h2>
+      <form
+        className="add-product-form"
+        onSubmit={handleSubmit}
+      >
 
         <div className="form-group">
-          <label>Product Name</label>
+          <label>Product Name *</label>
+
           <input
             type="text"
             name="name"
+            placeholder="Enter product name"
             value={product.name}
             onChange={handleChange}
-            placeholder="Enter product name"
             required
           />
         </div>
 
         <div className="form-group">
-          <label>Category</label>
+          <label>Category *</label>
+
           <select
             name="category"
             value={product.category}
             onChange={handleChange}
             required
           >
-            <option value="">Select category</option>
+            <option value="">Select Category</option>
             <option value="Electronics">Electronics</option>
             <option value="Fashion">Fashion</option>
-            <option value="Furniture">Furniture</option>
+            <option value="Clothing">Clothing</option>
             <option value="Footwear">Footwear</option>
-            <option value="Home Appliances">Home Appliances</option>
+            <option value="Home & Kitchen">Home & Kitchen</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Beauty">Beauty</option>
             <option value="Other">Other</option>
           </select>
         </div>
 
         <div className="form-group">
-          <label>Description</label>
+          <label>Description *</label>
+
           <textarea
             name="description"
+            placeholder="Enter product description"
             value={product.description}
             onChange={handleChange}
-            placeholder="Describe your product..."
-            rows="4"
             required
+            minLength={5}
+            rows="4"
           />
         </div>
 
         <div className="form-row">
 
           <div className="form-group">
-            <label>Price (₹)</label>
+            <label>Price (₹) *</label>
+
             <input
               type="number"
               name="price"
+              placeholder="Enter price"
               value={product.price}
               onChange={handleChange}
-              min="0.01"
-              step="0.01"
-              placeholder="Enter price"
+              min="0"
               required
             />
           </div>
 
           <div className="form-group">
-            <label>Available Stock</label>
+            <label>Stock Quantity *</label>
+
             <input
               type="number"
               name="stock"
+              placeholder="Enter stock"
               value={product.stock}
               onChange={handleChange}
               min="0"
-              placeholder="Enter quantity"
               required
             />
           </div>
 
         </div>
 
-        <div className="upload-section">
-
-          <h2>Product Images</h2>
-          <p className="upload-description">
-            Upload clear images of your product from different angles.
-          </p>
-
-          <label className="image-upload-box" htmlFor="product-images">
-            <span className="upload-icon">＋</span>
-            <strong>Click to upload product images</strong>
-            <span>PNG, JPG, JPEG or WEBP</span>
-            <span className="upload-browse">Browse Images</span>
-          </label>
+        <div className="form-group">
+          <label>Product Images</label>
 
           <input
-            id="product-images"
             type="file"
             accept="image/*"
             multiple
             onChange={handleImageChange}
-            hidden
           />
 
-          {imagePreviews.length > 0 && (
-            <div className="image-preview-section">
-              <h3>Selected Images ({images.length})</h3>
+          <div className="image-preview-container">
+            {imagePreviews.map((preview, index) => (
+              <div
+                className="image-preview"
+                key={preview}
+              >
+                <img src={preview} alt={`Product ${index + 1}`} />
 
-              <div className="image-preview-grid">
-                {imagePreviews.map((preview, index) => (
-                  <div className="image-preview-card" key={index}>
-                    <img src={preview} alt={`Product ${index + 1}`} />
-
-                    <button
-                      type="button"
-                      className="remove-image-btn"
-                      onClick={() => removeImage(index)}
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => removeImage(index)}
+                >
+                  Remove
+                </button>
               </div>
-            </div>
-          )}
-
+            ))}
+          </div>
         </div>
 
-        <div className="upload-section">
-
-          <h2>3D Product Model</h2>
-          <p className="upload-description">
-            Upload a GLB or GLTF model to let customers inspect your product in 3D.
-          </p>
-
-          <label className="model-upload-box" htmlFor="product-model">
-            <span className="model-upload-icon">◇</span>
-            <strong>
-              {model ? model.name : "Choose 3D Model"}
-            </strong>
-            <span>Supported formats: .glb, .gltf</span>
-          </label>
+        <div className="form-group">
+          <label>3D Product Model (.glb / .gltf)</label>
 
           <input
-            id="product-model"
             type="file"
-            accept=".glb,.gltf,model/gltf-binary,model/gltf+json"
-            onChange={(e) => setModel(e.target.files[0] || null)}
-            hidden
+            accept=".glb,.gltf"
+            onChange={handleModelChange}
           />
 
           {model && (
-            <button
-              type="button"
-              className="remove-model-btn"
-              onClick={() => setModel(null)}
-            >
-              Remove Model
-            </button>
+            <p>Selected model: {model.name}</p>
           )}
-
         </div>
 
-        <button type="submit" className="add-product-btn">
-          Add Product
+        <button
+          type="submit"
+          className="add-product-btn"
+          disabled={loading}
+        >
+          {loading ? "Adding Product..." : "Add Product"}
         </button>
 
       </form>
-
     </div>
   );
 }

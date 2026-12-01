@@ -3,7 +3,9 @@ import express from "express";
 
 import {
   register,
-  login
+  login,
+  getMe,
+  logout
 } from "./auth.controller.js";
 
 import {
@@ -11,12 +13,20 @@ import {
   validateLogin
 } from "./auth.validation.js";
 
+import { protect } from "../../middleware/auth.middleware.js";
+
 const router = express.Router();
 
-// Registration route
+// Registration
 router.post("/register", validateRegister, register);
 
-// Login route
+// Login
 router.post("/login", validateLogin, login);
+
+// Get logged-in user
+router.get("/me", protect, getMe);
+
+// Logout
+router.post("/logout", protect, logout);
 
 export default router;

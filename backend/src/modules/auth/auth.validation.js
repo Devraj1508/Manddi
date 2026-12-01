@@ -32,7 +32,7 @@ export const validateRegister = (req, res, next) => {
     });
   }
 
-  if (role && !["customer", "shopkeeper"].includes(role)) {
+  if (role && !["customer", "seller"].includes(role)) {
     return res.status(400).json({
       success: false,
       message: "Invalid user role"
@@ -41,7 +41,6 @@ export const validateRegister = (req, res, next) => {
 
   next();
 };
-
 
 export const validateLogin = (req, res, next) => {
   const { email, password } = req.body;

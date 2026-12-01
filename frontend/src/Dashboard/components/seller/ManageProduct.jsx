@@ -105,10 +105,24 @@ function ManageProducts() {
 
                 <td>
                   <div className="product-info">
-                    <img
-                      src={product.image || ""}
-                      alt={product.name}
-                    />
+                   {product.image ? (
+             <img
+             src={product.image}
+             alt={product.name}
+             onError={(e) => {
+             e.currentTarget.style.display = "none";
+            }}
+           />
+           ) : (
+          <div className="product-info">
+  <img
+    src="/models/Apanikah.webp"
+    alt="Apanikah"
+    className="product-icon"
+  />
+  <span>{product.name}</span>
+</div>
+             )}
                     <span>{product.name}</span>
                   </div>
                 </td>

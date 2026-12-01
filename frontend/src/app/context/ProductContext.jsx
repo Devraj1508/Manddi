@@ -1,42 +1,120 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const ProductContext = createContext();
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
+// Convert backend product format into frontend-friendly format
+function formatProduct(product) {
+  return {
+    ...product,
+    id: product._id,
+    image: product.images?.[0] || ""
+  };
+}
+
 export function ProductProvider({ children }) {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  // Products
-  const [products, setProducts] = useState([
-    {
-      id: 1,
-      name: "Wireless Headphones",
-      category: "Electronics",
-      description: "Premium wireless headphones",
-      price: 1500,
-      stock: 12,
-      image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200"
-    },
-    {
-      id: 2,
-      name: "Sports Shoes",
-      category: "Footwear",
-      description: "Comfortable sports shoes",
-      price: 2200,
-      stock: 5,
-      image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200"
-    },
-    {
-      id: 3,
-      name: "Wrist Watch",
-      category: "Fashion",
-      description: "Classic wrist watch",
-      price: 1800,
-      stock: 0,
-      image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+  // Fetch all products from backend
+  async function fetchProducts() {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await fetch(`${API_URL}/products`, {
+        method: "GET",
+        credentials: "include"
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to fetch products");
+      }
+
+      setProducts((result.products || []).map(formatProduct));
+
+    } catch (error) {
+      setError(error.message);
+      console.error("Fetch Products Error:", error);
+    } finally {
+      setLoading(false);
     }
-  ]);
+  }
 
-  // Orders
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  // Add Product through backend
+  async function addProduct(newProduct) {
+    try {
+      setError("");
+
+      const productData = {
+        name: newProduct.name,
+        category: newProduct.category,
+        description: newProduct.description,
+        price: Number(newProduct.price),
+        stock: Number(newProduct.stock),
+        images: newProduct.images ||
+          (newProduct.image ? [newProduct.image] : []),
+        model3D: newProduct.model3D || newProduct.model || ""
+      };
+
+      const response = await fetch(`${API_URL}/products`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(productData)
+      });
+
+      const result = await response.json();
+if (!response.ok) {
+  const errorMessage = Array.isArray(result.message)
+    ? result.message.join(", ")
+    : result.message || "Failed to add product";
+
+  throw new Error(errorMessage);
+}
+
+      await fetchProducts();
+
+      return result;
+
+    } catch (error) {
+      setError(error.message);
+      console.error("Add Product Error:", error);
+      throw error;
+    }
+  }
+
+  // Delete Product (frontend only for now)
+  function deleteProduct(id) {
+    setProducts((previous) =>
+      previous.filter((product) => product.id !== id)
+    );
+  }
+
+  // Update Product (frontend only for now)
+  function updateProduct(id, updatedData) {
+    setProducts((previous) =>
+      previous.map((product) =>
+        product.id === id
+          ? { ...product, ...updatedData }
+          : product
+      )
+    );
+  }
+
+  // Existing Orders functionality
   const [orders, setOrders] = useState([
     {
       id: "ORD001",
@@ -72,36 +150,6 @@ export function ProductProvider({ children }) {
     }
   ]);
 
-  // Add Product
-  function addProduct(newProduct) {
-    setProducts((previous) => [
-      ...previous,
-      {
-        ...newProduct,
-        id: Date.now()
-      }
-    ]);
-  }
-
-  // Delete Product
-  function deleteProduct(id) {
-    setProducts((previous) =>
-      previous.filter((product) => product.id !== id)
-    );
-  }
-
-  // Update Product
-  function updateProduct(id, updatedData) {
-    setProducts((previous) =>
-      previous.map((product) =>
-        product.id === id
-          ? { ...product, ...updatedData }
-          : product
-      )
-    );
-  }
-
-  // Add Order
   function addOrder(newOrder) {
     setOrders((previous) => [
       ...previous,
@@ -112,7 +160,6 @@ export function ProductProvider({ children }) {
     ]);
   }
 
-  // Update Order Status
   function updateOrderStatus(id, newStatus) {
     setOrders((previous) =>
       previous.map((order) =>
@@ -127,6 +174,9 @@ export function ProductProvider({ children }) {
     <ProductContext.Provider
       value={{
         products,
+        loading,
+        error,
+        fetchProducts,
         addProduct,
         deleteProduct,
         updateProduct,

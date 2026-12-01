@@ -1,12 +1,13 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../app/context/AuthContext";
 import "../style/login.css";
 
 function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
-  // Store email and password
   const [formData, setFormData] = useState({
     email: "",
     password: ""
@@ -33,16 +34,14 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(formData)
-        }
-      );
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify(formData)
+      });
 
       const result = await response.json();
 
@@ -50,12 +49,8 @@ function Login() {
         throw new Error(result.message || "Login failed");
       }
 
-      // Store JWT token for the current browser session
-      sessionStorage.setItem("token", result.token);
-      sessionStorage.setItem(
-        "user",
-        JSON.stringify(result.data)
-      );
+      // Save user information in AuthContext
+      login(result.data);
 
       // Navigate after successful login
       navigate("/");

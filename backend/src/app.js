@@ -1,10 +1,12 @@
 
 
 import express from "express";
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import authRoutes from "./modules/auth/auth.routes.js";
+import productRoutes from "./modules/products/product.routes.js";
 
 const app = express();
 
@@ -22,10 +24,12 @@ app.use(
 
 // Middleware
 app.use(express.json());
+app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
 // API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/products", productRoutes);
 
 // React frontend folder
 const frontendPath = path.resolve(__dirname, "../../frontend/dist");

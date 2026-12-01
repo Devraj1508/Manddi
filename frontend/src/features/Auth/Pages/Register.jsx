@@ -1,10 +1,12 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../app/context/AuthContext";
 import "../style/register.css";
 
 function Register() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [accountType, setAccountType] = useState("customer");
 
@@ -22,6 +24,7 @@ function Register() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Handle input changes
   function handleChange(e) {
     const { name, value } = e.target;
 
@@ -31,6 +34,7 @@ function Register() {
     }));
   }
 
+  // Handle registration
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -44,21 +48,21 @@ function Register() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "/api/auth/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            password: formData.password,
-            role: accountType
-          })
-        }
-      );
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password,
+
+          // Map frontend account type to backend role
+          role: accountType === "shopkeeper" ? "seller" : "customer"
+        })
+      });
 
       const result = await response.json();
 
@@ -66,12 +70,8 @@ function Register() {
         throw new Error(result.message || "Registration failed");
       }
 
-      // Store JWT and user details
-      sessionStorage.setItem("token", result.token);
-      sessionStorage.setItem(
-        "user",
-        JSON.stringify(result.data)
-      );
+      // Save user information in AuthContext
+      login(result.data);
 
       // Navigate after successful registration
       navigate("/");

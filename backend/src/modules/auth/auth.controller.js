@@ -1,36 +1,46 @@
-
 import jwt from "jsonwebtoken";
+
 import {
   registerUser,
   loginUser
 } from "./auth.service.js";
 
-// REGISTER CONTROLLER
+// Cookie configuration
+const cookieOptions = {
+  httpOnly: true,
+  secure: false, // Development only
+  sameSite: "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+  path: "/"
+};
 
+// Generate JWT
+const generateToken = (user) => {
+  return jwt.sign(
+    {
+      id: user._id,
+      role: user.role
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: process.env.JWT_EXPIRES_IN || "7d"
+    }
+  );
+};
+
+// REGISTER CONTROLLER
 export const register = async (req, res) => {
   try {
     const userData = req.body;
 
-    // 1. Register user
     const user = await registerUser(userData);
+    const token = generateToken(user);
 
-    // 2. Generate JWT token
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role
-      },
-      process.env.JWT_SECRET,
-      {
-        expiresIn: process.env.JWT_EXPIRES_IN || "7d"
-      }
-    );
+    res.cookie("token", token, cookieOptions);
 
-    // 3. Send token and user details
     return res.status(201).json({
       success: true,
       message: "Registration successful",
-      token,
       data: user
     });
 
@@ -49,33 +59,19 @@ export const register = async (req, res) => {
   }
 };
 
-
 // LOGIN CONTROLLER
 export const login = async (req, res) => {
   try {
-    // 1. Get email and password
     const { email, password } = req.body;
 
-    // 2. Verify user credentials
     const user = await loginUser(email, password);
+    const token = generateToken(user);
 
-    // 3. Generate JWT token
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role
-      },
-      process.env.JWT_SECRET,
-      {
-        expiresIn: process.env.JWT_EXPIRES_IN || "7d"
-      }
-    );
+    res.cookie("token", token, cookieOptions);
 
-    // 4. Send response
     return res.status(200).json({
       success: true,
       message: "Login successful",
-      token,
       data: user
     });
 
@@ -90,6 +86,48 @@ export const login = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Login failed"
+    });
+  }
+};
+
+// GET LOGGED-IN USER
+export const getMe = async (req, res) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      data: {
+        id: req.user.id,
+        role: req.user.role
+      }
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch user"
+    });
+  }
+};
+
+
+export const logout = async (req, res) => {
+  try {
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      path: "/"
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Logout successful"
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Logout failed"
     });
   }
 };
